@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Premium Luxury Matte Black & Champagne Gold Theme */
+  --color-neutral-950: #0a0a0a; /* Main page backgrounds */
+  --color-neutral-900: #121212; /* Cards, drawers, secondary panels */
+  --color-neutral-800: #1a1a1a; /* Input backgrounds, structural focus elements */
+  --color-neutral-700: #2e2e2e; /* Fine divider lines and borders */
+  --color-neutral-600: #424242; /* Muted texts */
+  --color-neutral-500: #7a7265; /* Accent subtext styles */
+  --color-neutral-400: #a19685; /* Primary body copies */
+  --color-neutral-300: #c4bbae; /* Dark readable copy */
+  --color-neutral-200: #e3ded5; /* Editorial headliner text */
+  --color-neutral-100: #f7f5f2; /* Rich deep charcoal titles */
+  --color-neutral-50: #ffffff;  /* Absolute contrast deep accents */
+
+  --color-zinc-950: #0a0a0a;
+  --color-zinc-900: #121212;
+  --color-zinc-800: #1a1a1a;
+  --color-zinc-700: #2e2e2e;
+  --color-zinc-600: #424242;
+  --color-zinc-500: #7a7265;
+  --color-zinc-400: #a19685;
+  --color-zinc-300: #c4bbae;
+  --color-zinc-200: #e3ded5;
+  --color-zinc-100: #f7f5f2;
+  --color-zinc-50: #ffffff;
+
+  --color-black: #0a0a0a; /* Matte Black */
+  --color-white: #f7f5f2; /* Ivory */
+
+  --color-gold-100: #fbf7eb;
+  --color-gold-200: #f6ebd0;
+  --color-gold-300: #e5c98e;
+  --color-gold-400: #c9a96a; /* Champagne Gold */
+  --color-gold-500: #aa8c2c;
+  --color-gold-600: #886e22;
+
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom Hide Scrollbar and Smooth Styles */
+html {
+  scroll-behavior: smooth;
+  background-color: #0a0a0a;
+  color: #f7f5f2;
+  overflow-x: hidden;
+  font-family: var(--font-sans), sans-serif;
+}
+
+#root {
+  background-color: #0a0a0a;
+  color: #f7f5f2;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2e2e2e;
+}
+
+/* Film Grain Noise Effect */
+.film-grain {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E') repeat;
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 9999;
+  animation: noise-shift 0.2s infinite;
+}
+
+@keyframes noise-shift {
+  0% { transform: translate(0,0); }
+  10% { transform: translate(-1%,-1%); }
+  20% { transform: translate(-2%,1%); }
+  30% { transform: translate(1%,-2%); }
+  40% { transform: translate(-1%,3%); }
+  50% { transform: translate(-2%,1%); }
+  60% { transform: translate(3%,-1%); }
+  70% { transform: translate(2%,1%); }
+  80% { transform: translate(-1%,-2%); }
+  90% { transform: translate(1%,3%); }
+  100% { transform: translate(0,0); }
+}
+
+@keyframes soundwave-pulse {
+  0%, 100% { height: 3px; }
+  50% { height: 12px; }
+}
+
+.soundwave-bar {
+  animation: soundwave-pulse 1.2s infinite ease-in-out;
+}
+
+/* Custom Text Mask Reveal Effect */
+.reveal-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, #f7f5f2, #c9a96a);
+}
+
+/* Luxury Card Glassmorphism and Frosted Glass Theme styling */
+.glass-panel {
+  background: rgba(18, 18, 18, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-nav {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card {
+  background: rgba(18, 18, 18, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at 50% 30%, rgba(201, 169, 106, 0.06) 0%, transparent 60%);
+}
+
+.cta-button {
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-button:hover {
+  background: #f7f5f2 !important;
+  color: #0a0a0a !important;
+  border-color: #f7f5f2 !important;
+}
+
+/* Pedestal Radial Shadow and Glow */
+.pedestal-glow {
+  background: radial-gradient(circle, rgba(201, 169, 106, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+.studio-spotlight {
+  background: radial-gradient(circle at 50% 0%, rgba(201, 169, 106, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+/* Cinematic Atmospheric Classes */
+@keyframes float-fog-slow {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.06; }
+  50% { transform: translate(5%, -3%) scale(1.15); opacity: 0.12; }
+  100% { transform: translate(0, 0) scale(1); opacity: 0.06; }
+}
+
+@keyframes light-sweep-slow {
+  0% { transform: translate(-5%, -5%) rotate(0deg); opacity: 0.15; }
+  50% { transform: translate(3%, 3%) rotate(8deg); opacity: 0.25; }
+  100% { transform: translate(-5%, -5%) rotate(0deg); opacity: 0.15; }
+}
+
+.ambient-fog {
+  position: absolute;
+  filter: blur(120px);
+  border-radius: 999px;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: float-fog-slow 18s infinite ease-in-out;
+}
+
+.spotlight-ray {
+  position: absolute;
+  top: -20%;
+  left: 15%;
+  width: 70%;
+  height: 140%;
+  background: radial-gradient(ellipse at top, rgba(201, 169, 106, 0.1) 0%, rgba(0, 0, 0, 0) 75%);
+  transform-origin: top center;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: light-sweep-slow 22s infinite ease-in-out;
+}
+
+/* Hover Physics styling */
+.btn-magnetic {
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Specific styling overrides for immersive dark film modules to preserve cinematic reading contrast */
+section.relative.h-screen,
+section.relative.h-\[65vh\],
+section.relative.h-\[80vh\],
+section.relative.h-\[65vh\] video,
+section.relative.h-\[80vh\] video,
+section.relative.h-screen video {
+  background-color: #0c0b0a !important;
+}
+
+section.relative.h-screen h1,
+section.relative.h-screen h2,
+section.relative.h-screen h3,
+section.relative.h-screen h4,
+section.relative.h-screen p,
+section.relative.h-screen span,
+section.relative.h-screen button,
+section.relative.h-screen a,
+section.relative.h-\[65vh\] h1,
+section.relative.h-\[65vh\] h2,
+section.relative.h-\[65vh\] h3,
+section.relative.h-\[65vh\] h4,
+section.relative.h-\[65vh\] p,
+section.relative.h-\[65vh\] span,
+section.relative.h-\[65vh\] button,
+section.relative.h-\[65vh\] a,
+section.relative.h-\[80vh\] h1,
+section.relative.h-\[80vh\] h2,
+section.relative.h-\[80vh\] h3,
+section.relative.h-\[80vh\] h4,
+section.relative.h-\[80vh\] p,
+section.relative.h-\[80vh\] span,
+section.relative.h-\[80vh\] button,
+section.relative.h-\[80vh\] a {
+  color: #ffffff !important;
+}
+
+section.relative.h-screen .cta-button,
+section.relative.h-\[65vh\] .cta-button,
+section.relative.h-\[80vh\] .cta-button {
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+section.relative.h-screen .cta-button:hover,
+section.relative.h-\[65vh\] .cta-button:hover,
+section.relative.h-\[80vh\] .cta-button:hover {
+  background-color: #ffffff !important;
+  color: #0c0b0a !important;
+  border-color: #ffffff !important;
+}
+
+section.relative.h-screen .border-white\/10,
+section.relative.h-\[65vh\] .border-white\/10,
+section.relative.h-\[80vh\] .border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+section.relative.h-screen .bg-black\/40,
+section.relative.h-screen .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Hide standard cursor on non-touch devices */
+@media (pointer: fine) {
+  .custom-cursor-enabled, .custom-cursor-enabled * {
+    cursor: none !important;
+  }
+}
